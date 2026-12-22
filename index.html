@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="A free Shir Lamaalot gift for every new mother in NY, NJ and CT.">
-<title>Little Blessing</title>
+<title>Rivka’s Blessings</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap">
 <style>
 /* Layout: one product. The acrylic clip-on Shir Lamaalot sits in a sticky stage on the left and travels with the reader while short chapters scroll past on the right. A large boy/girl switch re-tints everything, the product included. */
 @property --accent { syntax: "<color>"; inherits: true; initial-value: #C2577E; }
@@ -25,6 +26,7 @@
   --card: #FFFFFF;
   --shadow: rgba(0,0,0,.10);
   --sans: "DM Sans", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --wordmark: "Cormorant Garamond", Georgia, serif;
   --hebrew: "Frank Ruhl Libre", "David", "Times New Roman", serif;
   --accent: #C2577E; --glow: #F9DCE6; --tint: #FDF3F6; --glass: #F6CFDC; --deep: #A9476C;
   transition: --accent .8s ease, --glow .8s ease, --tint .8s ease, --glass .8s ease, --deep .8s ease;
@@ -50,7 +52,10 @@ a { color: inherit; }
 /* nav */
 .nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 14px); z-index: 30; padding-top: 14px; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: color-mix(in srgb, var(--card) 86%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 52px; box-shadow: 0 8px 30px var(--shadow); padding: 8px 8px 8px 26px; }
-.brand { text-decoration: none; font-weight: 500; font-size: 1.05rem; color: var(--ink); white-space: nowrap; }
+.brand { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.brand b { font: 600 1.5rem/1 var(--wordmark); letter-spacing: -.01em; }
+.pram { width: 32px; height: 30px; flex: none; margin-right: 10px; stroke: #B8975A; }
+.pram .f { fill: var(--glass); }
 .brand span { font-family: var(--hebrew); color: var(--accent); margin-left: 8px; }
 .switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--tint); border-radius: 44px; padding: 5px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 15%, transparent); }
 .switch button { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; background: none; font: 500 1.12rem var(--sans); color: var(--stone); padding: 13px 34px; border-radius: 40px; cursor: pointer; transition: color .4s; }
@@ -274,10 +279,18 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
 .dollar { display: flex; gap: 14px; align-items: center; background: var(--canvas); border-radius: 18px; padding: 14px 16px; }
 .dollar strong { font-size: 2.2rem; font-weight: 500; letter-spacing: -.04em; color: var(--c-i); line-height: 1; }
 .dollar span { color: var(--ink-2); font-size: .98rem; line-height: 1.45; }
-.letter-end { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; margin-top: 18px; padding: 26px; border-radius: 28px; background: var(--tint); }
-.letter-end img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; object-position: 40% 35%; box-shadow: 0 10px 30px var(--shadow); }
+.letter-end { margin-top: 18px; padding: 26px; border-radius: 28px; background: var(--tint); }
 .letter-end p { color: var(--ink-2); font-size: 1.1rem; }
 .letter-end .mazel { font-size: 1.5rem; color: var(--accent); font-weight: 500; letter-spacing: -.02em; margin-bottom: 4px; }
+.rivka { display: grid; gap: 34px; align-items: center; margin-top: 22px; }
+.rivka:has(img) { grid-template-columns: 240px 1fr; }
+.rivka img { width: 100%; height: auto; display: block; }
+.rivka > div { display: grid; gap: 10px; }
+.rivka h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.08; letter-spacing: -.03em; }
+.rivka .years { color: var(--stone); font-size: .95rem; }
+.rivka .bio { color: var(--ink-2); font-size: 1.07rem; line-height: 1.6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rivka img { filter: invert(1); } }
+:root[data-theme="dark"] .rivka img { filter: invert(1); }
 .sig { font-family: "Mrs Saint Delafield", cursive; font-size: 3.4rem; line-height: 1.1; color: var(--deep); margin: 14px 0 0; transform: rotate(-4deg); transform-origin: left center; display: inline-block; }
 .letter-end small { display: block; color: var(--stone); font-size: .9rem; }
 .story .ctaRow { display: flex; justify-content: center; margin-top: 18px; }
@@ -288,7 +301,9 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
   .tl::before { left: 9px; } .tl .dot { left: 0; width: 18px; height: 18px; }
   .tl .bub { padding: 20px 20px 22px; border-radius: 22px; }
   .gifts { grid-template-columns: 1fr; }
-  .letter-end { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .letter-end { text-align: center; }
+  .rivka:has(img) { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 12px; }
+  .rivka img { width: 220px; }
   .sig { transform-origin: center; }
 }
 @media (max-width: 860px) { .navlink { display: none; } }
@@ -298,6 +313,8 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
 }
 @media (max-width: 600px) {
   .brand span, .bar .pill { display: none; }
+  .brand b { width: min-content; white-space: normal; font-size: 1.2rem; line-height: .92; }
+  .pram { margin-right: 8px; }
   .bar { padding-left: 18px; }
   .switch button { padding: 11px 20px; font-size: 1rem; }
   .fields { grid-template-columns: 1fr; }
@@ -307,6 +324,12 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
   .floaty { width: min(360px, 90%); }
   .caps { bottom: 4vh; }
   .cap { padding: 12px 18px 14px; }
+}
+@media (max-width: 385px) {
+  .bar { padding-left: 12px; gap: 6px; }
+  .pram { width: 26px; height: 24px; margin-right: 6px; }
+  .brand b { font-size: 1.08rem; }
+  .switch button { padding: 11px 13px; gap: 7px; }
 }
 [hidden] { display: none !important; }
 /* on-page checkout */
@@ -344,7 +367,7 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
 <div class="nav">
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="#">Little Blessing<span>שיר למעלות</span></a>
+      <a class="brand" href="#"><svg class="pram" viewBox="0 0 26 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M3 11.5A8.5 8.5 0 0 1 11.5 3v8.5z"/><path class="f" d="M3 11.5h17.5c0 3.6-3.4 6.3-8.75 6.3S3 15.1 3 11.5z"/><path d="M20.5 11.5l1.6-5.2h2M8 17.6l-1 1.4M16 17.6l1 1.4"/><circle cx="6.5" cy="21" r="1.9"/><circle cx="17.5" cy="21" r="1.9"/></svg><b>Rivka’s Blessings</b><span>שיר למעלות</span></a>
       <div class="switch" role="group" aria-label="Our new baby is a">
         <span class="thumb" aria-hidden="true"></span>
         <button type="button" id="sw-girl" data-baby="girl" aria-pressed="true"><i></i>Girl</button>
@@ -543,6 +566,15 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
     <h1>Forty years of a blessing.</h1>
     <p class="intro">For generations, Jewish mothers have placed the Shir Lamaalot, Psalm 121, beside the birthing bed and the cradle. This is how the custom came into Rochi Shemtov’s life, told in her own words.</p>
 
+    <section class="rivka" aria-labelledby="rivkaName">
+      <div>
+        <p class="kick">The name behind the gift</p>
+        <h2 id="rivkaName">Mrs. Rivka Chitrik</h2>
+        <p class="years">Of blessed memory · 1930–2026</p>
+        <p class="bio">Rivka’s Blessings is named for Rochi’s mother. Born in Leningrad and raised in Tel Aviv, Rivka married Rabbi Tzvi Hirsch Chitrik in 1951, with the Rebbe officiating. They were among the first emissaries the Rebbe sent out, and she spent eight years building Jewish life in São Paulo and Rio de Janeiro. Back home in Crown Heights, she led the Chabad women’s organization and helped raise the funds for Machon Chana.</p>
+      </div>
+    </section>
+
     <ol class="tl">
       <li class="pink"><span class="dot"></span><div class="bub">
         <p class="when">Sunday, December 1986<span>י״ב כסלו תשמ״ז</span></p>
@@ -568,7 +600,7 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
       <li class="mint"><span class="dot"></span><div class="bub">
         <p class="when">Today · forty years later</p>
         <h3>A gift for every new mother</h3>
-        <p>Inspired by that morning and by the Rebbe’s teachings, I am launching Little Blessing. Every new mother receives three gifts:</p>
+        <p>Inspired by that morning and by the Rebbe’s teachings, I am launching Rivka’s Blessings. Every new mother receives three gifts:</p>
         <div class="gifts">
           <div><i aria-hidden="true">שיר</i><b>Shir Hamaalos</b><small>A prayer for the protection of mother and child, for the crib and for on the go.</small></div>
           <div><i aria-hidden="true">אב</i><b>An Alef-Beis toy</b><small>Surrounding your baby with the holy Hebrew letters from day one.</small></div>
@@ -579,12 +611,11 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
     </ol>
 
     <div class="letter-end">
-      <img src="rochi-portrait.jpg" alt="Rochi Shemtov, smiling">
       <div>
         <p class="mazel">Mazel tov!</p>
         <p>Wishing you and your growing family much health, joy and countless blessings.</p>
         <span class="sig" aria-hidden="true">Rochi Shemtov</span>
-        <small>Rochi Shemtov · on behalf of Little Blessing</small>
+        <small>Rochi Shemtov · on behalf of Rivka’s Blessings</small>
       </div>
     </div>
 

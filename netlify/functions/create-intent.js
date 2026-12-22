@@ -44,7 +44,7 @@ exports.handler = async (event) => {
   const body = form({
     amount: 100, currency: 'usd',
     'automatic_payment_methods': { enabled: 'true' },
-    description: `Little Blessing gift (${baby}) · letter in the Children's Sefer Torah`,
+    description: `Rivka’s Blessings gift (${baby}) · letter in the Children's Sefer Torah`,
     receipt_email: email || undefined,
     // shipping is not set here: Stripe.js attaches it on confirm (from the wallet or the
     // address form), and a restricted key's shipping can't be changed by the page later.
