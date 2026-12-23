@@ -282,15 +282,14 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
 .letter-end { margin-top: 18px; padding: 26px; border-radius: 28px; background: var(--tint); }
 .letter-end p { color: var(--ink-2); font-size: 1.1rem; }
 .letter-end .mazel { font-size: 1.5rem; color: var(--accent); font-weight: 500; letter-spacing: -.02em; margin-bottom: 4px; }
-.rivka { display: grid; gap: 34px; align-items: center; margin-top: 22px; }
-.rivka:has(img) { grid-template-columns: 240px 1fr; }
+.rivka { display: grid; grid-template-columns: 260px 1fr; gap: 34px; align-items: center; margin-top: 22px; }
 .rivka img { width: 100%; height: auto; display: block; }
 .rivka > div { display: grid; gap: 10px; }
 .rivka h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.08; letter-spacing: -.03em; }
 .rivka .years { color: var(--stone); font-size: .95rem; }
 .rivka .bio { color: var(--ink-2); font-size: 1.07rem; line-height: 1.6; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rivka img { filter: invert(1); } }
-:root[data-theme="dark"] .rivka img { filter: invert(1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rivka img { background: #F6F2EE; border-radius: 28px; } }
+:root[data-theme="dark"] .rivka img { background: #F6F2EE; border-radius: 28px; }
 .sig { font-family: "Mrs Saint Delafield", cursive; font-size: 3.4rem; line-height: 1.1; color: var(--deep); margin: 14px 0 0; transform: rotate(-4deg); transform-origin: left center; display: inline-block; }
 .letter-end small { display: block; color: var(--stone); font-size: .9rem; }
 .story .ctaRow { display: flex; justify-content: center; margin-top: 18px; }
@@ -302,7 +301,7 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
   .tl .bub { padding: 20px 20px 22px; border-radius: 22px; }
   .gifts { grid-template-columns: 1fr; }
   .letter-end { text-align: center; }
-  .rivka:has(img) { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 12px; }
+  .rivka { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 12px; }
   .rivka img { width: 220px; }
   .sig { transform-origin: center; }
 }
@@ -567,6 +566,7 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
     <p class="intro">For generations, Jewish mothers have placed the Shir Lamaalot, Psalm 121, beside the birthing bed and the cradle. This is how the custom came into Rochi Shemtov’s life, told in her own words.</p>
 
     <section class="rivka" aria-labelledby="rivkaName">
+      <img src="rivka-portrait.webp" width="720" height="913" alt="Pencil portrait of Mrs. Rivka Chitrik">
       <div>
         <p class="kick">The name behind the gift</p>
         <h2 id="rivkaName">Mrs. Rivka Chitrik</h2>
