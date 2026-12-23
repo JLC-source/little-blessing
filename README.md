@@ -1,4 +1,4 @@
-# Little Blessing site
+# Rivka’s Blessings site
 
 Static page plus two small Netlify functions:
 
