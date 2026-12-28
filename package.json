@@ -1,0 +1,6 @@
+{
+  "name": "rivkas-blessings-site",
+  "private": true,
+  "scripts": { "test": "node --test" },
+  "dependencies": { "nodemailer": "^11.4.1" }
+}
