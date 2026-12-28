@@ -24,6 +24,10 @@ The follow-ups use the Gmail settings and `ORDER_EMAIL_TO` from the order emails
 
 ## Stripe
 
-Settings > Payment methods > Payment method domains: add the Netlify domain (for example little-blessing.netlify.app). That turns on Apple Pay and Google Pay there. The Apple Pay check file is already served by netlify.toml.
+Settings > Payment methods > Payment method domains: add the Netlify domain (rivkasblessings.netlify.app). That turns on Apple Pay and Google Pay there. The Apple Pay check file is already served by netlify.toml.
 
 If the functions are not set up, the page falls back to the Stripe payment link.
+
+## Address
+
+The site is https://rivkasblessings.netlify.app. The old address, little-blessing.netlify.app, belongs to a second Netlify project (base directory `forward`) that only forwards old links.
