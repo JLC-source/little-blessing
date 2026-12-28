@@ -15,7 +15,7 @@ Parents can order before the birth. The payment then has `baby_status` = `expect
 - `baby.html` is the page behind that link. Parents send the name and birth date, say "not yet" (we ask again in three weeks), or ask us not to write again.
 - `netlify/functions/baby-details.js` saves the answer on the same payment (`baby_status` = `born` or `do not contact`) and emails the shop that a certificate is needed.
 
-The follow-ups use the Gmail settings and `ORDER_EMAIL_TO` from the order emails, and stay off until `FOLLOWUP_EMAILS` = `on`. The Stripe key needs PaymentIntents: Write. Changing `STRIPE_SECRET_KEY` makes links that were already emailed stop working.
+The follow-ups are sent like the order emails (`MAIL_URL`, `ORDER_EMAIL_TO`) and start once `MAIL_URL` is set. The Stripe key needs PaymentIntents: Write. Changing `STRIPE_SECRET_KEY` makes links that were already emailed stop working.
 
 ## Settings on Netlify (Site configuration > Environment variables)
 

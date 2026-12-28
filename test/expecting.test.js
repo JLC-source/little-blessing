@@ -1,16 +1,19 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const nodemailer = require('nodemailer');
 
 let sent, failMail, orders;
-nodemailer.createTransport = () => ({ sendMail: async (m) => { if (failMail) throw new Error('down'); sent.push(m); } });
 const lib = require('../netlify/lib/orders.js');
 const intent = require('../netlify/functions/create-intent.js').handler;
 const details = require('../netlify/functions/baby-details.js').handler;
 const { run, restDay } = require('../netlify/functions/baby-followup.js');
 
-// A small stand-in for Stripe that keeps orders in memory.
+// A small stand-in for Stripe that keeps orders in memory, and for the script that sends email.
 global.fetch = async (url, opt = {}) => {
+  if (url === process.env.MAIL_URL) {
+    if (failMail === 'timeout') throw new Error('The operation was aborted due to timeout');
+    if (failMail) return { status: 500, json: async () => { throw new Error('a web page'); } };
+    sent.push(JSON.parse(opt.body)); return { status: 200, json: async () => ({ ok: true }) };
+  }
   const u = new URL(url), id = u.pathname.split('/')[3], ok = (j) => ({ ok: true, json: async () => structuredClone(j) });
   const meta = {};
   for (const [k, v] of new URLSearchParams(opt.body || '')) { const m = k.match(/^metadata\[(.+)\]$/); if (m) meta[m[1]] = v; }
@@ -22,7 +25,7 @@ global.fetch = async (url, opt = {}) => {
 };
 test.beforeEach(() => {
   sent = []; failMail = false; orders = {};
-  Object.assign(process.env, { STRIPE_SECRET_KEY: 'rk_example', GMAIL_USER: 'shop@example.com', GMAIL_APP_PASSWORD: 'x', ORDER_EMAIL_TO: 'shop@example.com', FOLLOWUP_EMAILS: 'on', URL: 'https://site.example' });
+  Object.assign(process.env, { STRIPE_SECRET_KEY: 'rk_example', MAIL_URL: 'https://script.google.com/macros/s/x/exec', ORDER_EMAIL_TO: 'shop@example.com', URL: 'https://site.example' });
 });
 const post = (h, b) => h({ httpMethod: 'POST', body: JSON.stringify(b) });
 const base = { baby: 'boy', hebMother: 'Sarah', email: 'p@example.com', phone: '555', shipping: { name: 'Sample Parent', address: { line1: '1 Main', city: 'Brooklyn', state: 'NY', postal_code: '11213' } } };
@@ -54,9 +57,9 @@ test('two emails at most, three weeks apart', async () => {
   assert.ok(sent[0].text.includes('https://site.example/baby.html#o=pi_new&t=' + lib.token('pi_new')));
   assert.ok(!/mazal tov|congrat/i.test(sent[0].text + sent[0].subject));
 });
-test('nothing is sent while switched off, on Shabbat or on Yom Tov', async () => {
+test('nothing is sent before email is set up, on Shabbat or on Yom Tov', async () => {
   open({ followup_on: '2027-01-01' });
-  process.env.FOLLOWUP_EMAILS = ''; await run(TUE); process.env.FOLLOWUP_EMAILS = 'on';
+  const url = process.env.MAIL_URL; process.env.MAIL_URL = ''; await run(TUE); process.env.MAIL_URL = url;
   await run(Date.parse('2027-01-30T15:00:00Z'));
   assert.equal(sent.length, 0);
   for (const d of ['2027-04-22', '2027-10-02', '2027-10-11', '2027-06-11']) assert.equal(restDay(Date.parse(d + 'T15:00:00Z')), true, d);
@@ -66,6 +69,10 @@ test('a failed email is tried again the next day', async () => {
   const m = open(); failMail = true; await run(TUE);
   assert.deepEqual([m.followup_on, m.followups_sent], ['2027-01-26', '0']);
   failMail = false; await run(TUE + 864e5); assert.equal(sent.length, 1);
+});
+test('an email that may have gone out is not repeated the next day', async () => {
+  const m = open(); failMail = 'timeout'; await run(TUE); failMail = false; await run(TUE + 864e5);
+  assert.equal(sent.length, 0); assert.equal(m.followup_on, '2027-02-16');
 });
 test('the details close the order and reach the shop', async () => {
   const m = open();

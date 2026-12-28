@@ -1,6 +1,6 @@
 // Shared by the functions that keep an order open until the baby is born.
 const crypto = require('crypto');
-const nodemailer = require('nodemailer');
+const { send, mailReady } = require('./mail.js');
 
 const clean = (v, n = 120) => String(v == null ? '' : v).trim().slice(0, n);
 const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -48,16 +48,6 @@ async function ordersWith(status) {
   }
 }
 
-function send(mail) {
-  const user = process.env.GMAIL_USER.trim();
-  return nodemailer.createTransport({
-    host: 'smtp.gmail.com', port: 465, secure: true,
-    auth: { user, pass: process.env.GMAIL_APP_PASSWORD.replace(/\s/g, '') },
-    connectionTimeout: 5000, greetingTimeout: 5000, socketTimeout: 8000,
-  }).sendMail({ from: { name: "Rivka's Blessings", address: user }, ...mail });
-}
-const mailReady = () => !!(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD);
-
 // Tells the shop that a family sent the baby's details, so the certificate can be made.
 // The order is marked only after the email went out, so the daily run can retry a failed one.
 async function tellShop(pi) {
@@ -69,6 +59,7 @@ async function tellShop(pi) {
   await send({
     to: process.env.ORDER_EMAIL_TO.split(',').map((x) => x.trim()).filter(Boolean),
     replyTo: m.email || undefined,
+    id: ['born', pi.id, m.baby, m.baby_hebrew_name, m.baby_dob].join('|'), // corrected details are a new email
     subject: `Baby is here, certificate needed: ${m.baby_hebrew_name}`,
     text: rows.map(([k, v]) => `${k}: ${v}`).join('\n\n') + `\n\nThe gift box was ordered earlier. Only the certificate is left to send.\n`,
     html: `<h2 style="font-family:Georgia,serif;font-weight:normal">Baby is here, certificate needed</h2><table style="font-family:Arial,sans-serif;font-size:15px;border-collapse:collapse">${

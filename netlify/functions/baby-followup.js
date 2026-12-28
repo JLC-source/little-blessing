@@ -1,5 +1,5 @@
 // Runs once a day (see netlify.toml). Writes to families who ordered before the birth, to ask for
-// the details the certificate needs. Sends nothing until FOLLOWUP_EMAILS is set to "on".
+// the details the certificate needs. Sends nothing until the shop's email is set up (MAIL_URL).
 const { esc, isoIn, token, setMetadata, ordersWith, send, mailReady, tellShop } = require('../lib/orders.js');
 
 // No emails on Shabbat or Yom Tov (dates as kept outside Israel).
@@ -22,6 +22,7 @@ function letter(pi, site) {
   const p = (t) => `<p style="margin:0 0 16px">${t}</p>`;
   return {
     to: pi.metadata.email,
+    id: ['followup', pi.id, pi.metadata.followup_on].join('|'),
     subject: 'A note from Rivka’s Blessings',
     text: [...lines, 'Open your page: ' + link, after, bye + '\nRivka’s Blessings'].join('\n\n') + '\n',
     html: `<div style="font:16px/1.55 Arial,sans-serif;color:#222;max-width:520px">${lines.map((t) => p(esc(t))).join('')}<p style="margin:24px 0"><a href="${esc(link)}" style="background:#A9476C;color:#fff;text-decoration:none;padding:14px 24px;border-radius:12px;display:inline-block">Open your page</a></p>${p(after)}${p(bye + '<br>Rivka’s Blessings')}</div>`,
@@ -29,11 +30,11 @@ function letter(pi, site) {
 }
 
 async function run(now = Date.now()) {
-  if (process.env.FOLLOWUP_EMAILS !== 'on' || !mailReady() || !process.env.STRIPE_SECRET_KEY || restDay(now)) return 0;
+  if (!mailReady() || !process.env.STRIPE_SECRET_KEY || restDay(now)) return 0;
   // Details that arrived but whose email to the shop failed.
   if (process.env.ORDER_EMAIL_TO) {
     for (const pi of await ordersWith('born')) {
-      if (pi.metadata.shop_told === 'no') await tellShop(pi).catch((e) => console.error('Certificate email failed for', pi.id, e.code || e.name));
+      if (pi.metadata.shop_told === 'no') await tellShop(pi).catch((e) => console.error('Certificate email failed for', pi.id, e.message));
     }
   }
   const today = isoIn(0, now);
@@ -46,10 +47,12 @@ async function run(now = Date.now()) {
     try {
       await setMetadata(pi.id, { followups_sent: String(count + 1), followup_on: count ? '' : isoIn(21, now) });
       try { await send(letter(pi, process.env.URL)); sent++; } catch (e) {
+        // No answer at all may mean it did go out, so only a clear refusal is tried again tomorrow.
+        if (!/^Email not sent/.test(e.message)) throw e;
         await setMetadata(pi.id, { followups_sent: String(count), followup_on: m.followup_on });
         throw e;
       }
-    } catch (e) { console.error('Follow-up failed for', pi.id, e.code || e.name); }
+    } catch (e) { console.error('Follow-up failed for', pi.id, e.message); }
   }
   return sent;
 }

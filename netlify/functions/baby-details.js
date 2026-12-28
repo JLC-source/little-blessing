@@ -34,7 +34,7 @@ exports.handler = async (event) => {
 
     const saved = await setMetadata(id, { baby_status: 'born', baby, baby_hebrew_name: name, baby_dob: dob, followup_on: '', shop_told: 'no' });
     // The details are safe on the order now. If this email fails, the daily run sends it again.
-    if (mailReady() && process.env.ORDER_EMAIL_TO) await tellShop(saved).catch((e) => console.error('Certificate email failed for', id, e.code || e.name));
+    if (mailReady() && process.env.ORDER_EMAIL_TO) await tellShop(saved).catch((e) => console.error('Certificate email failed for', id, e.message));
     return reply(200, { ok: true });
   } catch (e) {
     console.error('Baby details failed for', id, e.message);
