@@ -369,6 +369,25 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chips button { font: inherit; font-size: .9rem; padding: 8px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); background: transparent; color: var(--ink); cursor: pointer; }
 .chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* baby wasn't born yet */
+.pay [hidden] { display: none !important; }
+.unborn { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; font: 500 1rem var(--sans); letter-spacing: inherit; text-align: left; color: var(--ink); background: var(--tint); border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent); border-radius: 14px; padding: 14px 16px; cursor: pointer; }
+.unborn i { flex: none; position: relative; width: 44px; height: 26px; border-radius: 26px; background: color-mix(in srgb, var(--stone) 55%, transparent); transition: background .25s; }
+.unborn i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); transition: transform .25s; }
+.unborn[aria-checked="true"] i { background: var(--accent); }
+.unborn[aria-checked="true"] i::after { transform: translateX(18px); }
+.pay .two.solo { grid-template-columns: 1fr; }
+.laterlink { justify-self: start; font: inherit; font-size: .88rem; color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.soon { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; border: 0; border-radius: 26px; padding: 32px 28px 24px; background: var(--card); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.28); }
+.soon::backdrop { background: rgba(20,14,17,.45); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.soon h3 { font: 500 1.65rem/1.2 var(--sans); letter-spacing: -.02em; color: var(--accent); }
+.soon ol { list-style: none; margin: 22px 0 26px; padding: 0; display: grid; gap: 18px; }
+.soon li b { display: block; font-weight: 500; }
+.soon li span { display: block; font-size: .95rem; color: var(--ink-2); }
+.soon .checkout { width: 100%; border: 0; cursor: pointer; }
+.soon .undo { display: block; margin: 10px auto 0; font: inherit; font-size: .92rem; color: var(--ink-2); background: none; border: 0; padding: 8px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .unborn i, .unborn i::after { transition: none; } }
 </style>
 </head>
 <body>
@@ -528,7 +547,7 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
     <div class="wrap order-grid">
       <figure class="giftbox"><div class="floaty"><img class="g" src="box-girl.jpg" alt="A white gift box with a clear window and a ribbon, holding the Shir Lamaalot, the certificate and the Alef-Beis ball"><img class="b" src="box-boy.jpg" alt=""></div><div class="floor" aria-hidden="true"></div></figure>
       <div class="card">
-        <h2>Mazal tov!</h2>
+        <h2 id="orderTitle">Mazal tov!</h2>
         <p class="lead">One gift box, delivered free. You pay $1 for your baby’s letter in the Torah.</p>
         <div class="chosen">
           <span class="mini" aria-hidden="true">שיר</span>
@@ -537,17 +556,20 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
         </div>
         <a class="checkout" id="checkout" href="https://buy.stripe.com/6oU8wQg4wamH95qdRLasg02" target="_blank" rel="noopener">Request your gift · $1</a>
         <form class="pay" id="payForm" novalidate hidden>
-          <div class="two">
+          <button type="button" class="unborn" id="unborn" role="switch" aria-checked="false">Baby wasn’t born yet<i aria-hidden="true"></i></button>
+          <div class="two" id="names">
             <label>Your Jewish name<input id="hebMother" dir="auto" autocomplete="off" autocapitalize="words" placeholder="Sarah" required></label>
-            <label>Baby’s Jewish name<input id="hebBaby" dir="auto" autocomplete="off" autocapitalize="words" placeholder="Chaya" required></label>
+            <label id="babyNameField">Baby’s Jewish name<input id="hebBaby" dir="auto" autocomplete="off" autocapitalize="words" placeholder="Chaya" required></label>
           </div>
-          <div class="dobrow">
+          <div class="dobrow" id="dobField">
             <span class="dlabel">Baby’s date of birth</span>
             <div class="chips" role="group" aria-label="Quick pick">
               <button type="button" data-days="0">Today</button><button type="button" data-days="1">Yesterday</button><button type="button" data-days="2">2 days ago</button>
             </div>
             <input id="dob" type="date" autocomplete="off" aria-label="Baby’s date of birth" required>
           </div>
+          <label id="dueField" hidden>Due date, if you’d like to share it (a guess is fine)<input id="due" type="date" autocomplete="off"></label>
+          <button type="button" class="laterlink" id="soonOpen" hidden>What comes now, and what comes later?</button>
           <div id="express" class="express"></div>
           <details class="bycard" id="byCard">
             <summary>Or pay with a card</summary>
@@ -560,12 +582,22 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
           <p class="fine">Secure payment by Stripe. Apple Pay and Google Pay fill in your name, phone and address. We deliver in New York, New Jersey and Connecticut.</p>
         </form>
         <div class="thanks" id="thanks" hidden>
-          <h3>Thank you, and mazal tov!</h3>
-          <p>Your gift is on its way. A receipt is in your email, and we’ll call if anything is missing.</p>
+          <h3 id="thanksTitle">Thank you, and mazal tov!</h3>
+          <p id="thanksText">Your gift is on its way. A receipt is in your email, and we’ll call if anything is missing.</p>
         </div>
       </div>
     </div>
   </section>
+  <dialog class="soon" id="soon" aria-labelledby="soonTitle">
+    <h3 id="soonTitle">B’sha’ah tovah!</h3>
+    <ol>
+      <li><b>Now</b><span>You’ll still receive the gift box and the Shir Lamaalot protection clips.</span></li>
+      <li><b>After the birth</b><span>We’ll email you to ask for the baby’s Jewish name and birth date.</span></li>
+      <li><b>Then</b><span>We’ll email you the certificate as a PDF, ready to print.</span></li>
+    </ol>
+    <button type="button" class="checkout" id="soonOk">Continue</button>
+    <button type="button" class="undo" id="soonUndo">Baby is already here</button>
+  </dialog>
 </main>
 
 <main id="storyView" class="story" hidden>
@@ -651,13 +683,15 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
   function set(b) {
     root.setAttribute('data-baby', b);
     btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.baby === b)); });
-    title.textContent = b === 'boy' ? 'For a baby boy' : 'For a baby girl';
-    small.textContent = (b === 'boy' ? 'Blue' : 'Pink') + ' gift set · delivered free';
+    var color = (b === 'boy' ? 'Blue' : 'Pink') + ' gift set', soon = root.hasAttribute('data-expecting');
+    title.textContent = soon ? color : b === 'boy' ? 'For a baby boy' : 'For a baby girl';
+    small.textContent = (soon ? 'Your choice of color' : color) + ' · delivered free';
     var cn = document.getElementById('certName'), cv = document.querySelector('.c-v');
     if (cn) { cn.textContent = b === 'boy' ? 'משה בן לאה' : 'שרה בת לאה'; cv.textContent = b === 'boy' ? 'קנה' : 'קנתה'; var cg = document.querySelector('.c-g'); if (cg) cg.textContent = b === 'boy' ? 'בגורלו' : 'בגורלה'; }
     try { localStorage.setItem('baby', b); } catch (e) {}
   }
   btns.forEach(function (x) { x.addEventListener('click', function () { set(x.dataset.baby); }); });
+  document.addEventListener('expecting', function () { set(root.getAttribute('data-baby') === 'boy' ? 'boy' : 'girl'); });
   document.getElementById('flip').addEventListener('click', function () { set(root.getAttribute('data-baby') === 'boy' ? 'girl' : 'boy'); });
   var saved = null; try { saved = localStorage.getItem('baby'); } catch (e) {}
   set(saved === 'boy' ? 'boy' : 'girl');
@@ -768,16 +802,43 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
   function extras() {
     var m = document.getElementById('hebMother').value.trim(), b = document.getElementById('hebBaby').value.trim(), d = dob.value;
     var miss = [];
-    if (!m) miss.push('your Jewish name'); if (!b) miss.push('the baby’s Jewish name'); if (!d) miss.push('the baby’s date of birth');
+    if (!m) miss.push('your Jewish name');
+    if (expecting) return { ok: !miss.length, miss: miss, hebMother: m, hebBaby: '', dob: '', expecting: true, due: due.value };
+    if (!b) miss.push('the baby’s Jewish name'); if (!d) miss.push('the baby’s date of birth');
     return { ok: !miss.length, miss: miss, hebMother: m, hebBaby: b, dob: d };
   }
+  // Baby wasn't born yet: no name or birth date now. The pop-up says what comes now and what comes later.
+  var el = function (id) { return document.getElementById(id); };
+  var expecting = false, due = el('due'), soon = el('soon');
+  due.min = local(new Date()); due.max = local(new Date(Date.now() + 864e5 * 300));
+  function setExpecting(on) {
+    expecting = on; el('unborn').setAttribute('aria-checked', String(on));
+    el('babyNameField').hidden = el('dobField').hidden = on;
+    el('dueField').hidden = el('soonOpen').hidden = !on;
+    el('names').classList.toggle('solo', on);
+    el('orderTitle').textContent = on ? 'B’sha’ah tovah!' : 'Mazal tov!';
+    el('email').placeholder = on ? 'Your email' : 'Email for your receipt';
+    document.documentElement.toggleAttribute('data-expecting', on); document.dispatchEvent(new Event('expecting'));
+    say('');
+  }
+  el('unborn').addEventListener('click', function () { setExpecting(!expecting); if (expecting) soon.showModal(); });
+  el('soonOpen').addEventListener('click', function () { soon.showModal(); });
+  el('soonOk').addEventListener('click', function () { soon.close(); });
+  el('soonUndo').addEventListener('click', function () { setExpecting(false); soon.close(); });
+  soon.addEventListener('click', function (e) { if (e.target === soon) soon.close(); });
   // quick picks for the birth date; the calendar stays for any other day
   var chips = document.querySelectorAll('.chips button');
   function local(d) { return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
   chips.forEach(function (c) { c.addEventListener('click', function () { var d = new Date(); d.setDate(d.getDate() - +c.dataset.days); dob.value = local(d); chips.forEach(function (x) { x.classList.toggle('on', x === c); }); }); });
   dob.addEventListener('input', function () { chips.forEach(function (x) { var d = new Date(); d.setDate(d.getDate() - +x.dataset.days); x.classList.toggle('on', local(d) === dob.value); }); });
-  function done() { form.hidden = true; thanks.hidden = false; }
-  if (/[?&]paid=1/.test(location.search)) { done(); if (link) link.hidden = true; }
+  function done() {
+    if (expecting) {
+      el('thanksTitle').textContent = 'Thank you, and b’sha’ah tovah!';
+      el('thanksText').textContent = 'Your gift is on its way, and a receipt is in your email. After the birth we’ll email you for the baby’s name, and then send the certificate.';
+    }
+    form.hidden = true; thanks.hidden = false;
+  }
+  if (/[?&]paid=1/.test(location.search)) { if (/[?&]expecting=1/.test(location.search)) setExpecting(true); done(); if (link) link.hidden = true; }
   if (typeof Stripe === 'undefined') return;   // preview without Stripe: keep the payment link
   fetch('/api/config').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (cfg) {
     if (!cfg.publishableKey || !thanks.hidden) return;
@@ -785,14 +846,17 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
     var accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#C4567E';
     var elements = stripe.elements({ mode: 'payment', amount: 100, currency: 'usd', appearance: { theme: 'stripe', variables: { colorPrimary: accent, borderRadius: '12px', fontFamily: 'DM Sans, system-ui, sans-serif' } }, fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap' }] });
     if (link) link.hidden = true; form.hidden = false;
-    var key = 'lb-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    var key, last;
     function start(payload) {
-      payload.baby = baby(); payload.key = key;
+      payload.baby = baby();
+      // the same details keep the same key, so a retry can't charge twice; changed details need a new one
+      var now = JSON.stringify(payload); if (now !== last) { last = now; key = 'lb-' + Date.now() + '-' + Math.random().toString(36).slice(2); }
+      payload.key = key;
       return fetch('/api/create-intent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Payment could not start.'); return j.clientSecret; }); });
     }
     function confirm(cs) {
-      return stripe.confirmPayment({ elements: elements, clientSecret: cs, confirmParams: { return_url: location.origin + location.pathname + '?paid=1#order' }, redirect: 'if_required' })
+      return stripe.confirmPayment({ elements: elements, clientSecret: cs, confirmParams: { return_url: location.origin + location.pathname + '?paid=1' + (expecting ? '&expecting=1' : '') + '#order' }, redirect: 'if_required' })
         .then(function (res) { if (res.error) throw new Error(res.error.message); done(); });
     }
     // wallets
@@ -808,7 +872,7 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
     });
     ece.on('confirm', function (e) {
       var x = extras(), b = e.billingDetails || {}, s = e.shippingAddress || {};
-      start({ hebMother: x.hebMother, hebBaby: x.hebBaby, dob: x.dob, email: b.email, phone: b.phone, shipping: { name: s.name || b.name, address: s.address } })
+      start({ hebMother: x.hebMother, hebBaby: x.hebBaby, dob: x.dob, expecting: x.expecting, due: x.due, email: b.email, phone: b.phone, shipping: { name: s.name || b.name, address: s.address } })
         .then(confirm).catch(function (err) { e.paymentFailed({ reason: 'fail' }); say(err.message); });
     });
     // card
@@ -818,11 +882,12 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var x = extras(); if (!x.ok) { say('Please add ' + x.miss.join(', ') + '.'); return; }
+      if (x.expecting && !/^\S+@\S+\.\S+$/.test(el('email').value.trim())) { say('Please add your email, so we can reach you after the birth.'); return; }
       var btn = document.getElementById('payBtn'); btn.disabled = true; say('');
       elements.submit().then(function (r) { if (r.error) throw new Error(r.error.message); return addr.getValue(); }).then(function (v) {
         var a = v.value.address || {};
         if (STATES.indexOf((a.state || '').toUpperCase()) < 0) throw new Error('For now we deliver in New York, New Jersey and Connecticut only.');
-        return start({ hebMother: x.hebMother, hebBaby: x.hebBaby, dob: x.dob, email: document.getElementById('email').value.trim(), phone: v.value.phone, shipping: { name: v.value.name, address: a } });
+        return start({ hebMother: x.hebMother, hebBaby: x.hebBaby, dob: x.dob, expecting: x.expecting, due: x.due, email: document.getElementById('email').value.trim(), phone: v.value.phone, shipping: { name: v.value.name, address: a } });
       }).then(confirm).catch(function (err) { say(err.message); }).then(function () { btn.disabled = false; });
     });
   }).catch(function () { /* no server here (preview): the payment link stays */ });

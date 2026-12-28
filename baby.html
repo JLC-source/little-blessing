@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your certificate · Rivka’s Blessings</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
+<style>
+/* The page behind the follow-up email: one question, three possible answers. Neutral until the family says there is news. */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100dvh; background: #fff; color: #111; font: 400 17px/1.55 "DM Sans", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.012em; color-scheme: light; }
+main { width: min(480px, 100%); margin: 0 auto; padding: 40px 20px 64px; }
+.brand { font: 600 1.5rem/1 "Cormorant Garamond", Georgia, serif; color: #111; text-decoration: none; }
+h1 { font-weight: 500; font-size: 2rem; line-height: 1.15; letter-spacing: -.03em; color: #A9476C; margin: 44px 0 12px; text-wrap: balance; }
+p { margin: 0 0 24px; }
+button, input { font: inherit; letter-spacing: inherit; }
+.choices, form { display: grid; gap: 14px; }
+.main, .plain { width: 100%; border-radius: 16px; padding: 17px 18px; font-weight: 500; cursor: pointer; }
+.main { border: 0; background: #C2577E; color: #fff; }
+.main:disabled { opacity: .6; cursor: default; }
+.plain { background: #fff; color: #111; border: 1px solid #dcd3d7; }
+.quiet { justify-self: center; background: none; border: 0; color: #6b6468; padding: 10px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-size: .95rem; }
+label, legend { font-size: .88rem; color: #6b6468; padding: 0; }
+label { display: grid; gap: 6px; }
+input:not([type=radio]) { font-size: 16px; color: #1F1A1D; padding: 12px 14px; border: 1px solid #e3d3da; border-radius: 12px; background: #fff; width: 100%; min-width: 0; min-height: 50px; -webkit-appearance: none; appearance: none; }
+input::-webkit-date-and-time-value { text-align: left; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.pick label { display: flex; align-items: center; gap: 10px; font-size: 1rem; color: #111; border: 1px solid #e3d3da; border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+.pick input { accent-color: #C2577E; width: 18px; height: 18px; margin: 0; }
+:focus-visible { outline: 2px solid #C2577E; outline-offset: 2px; }
+.msg { color: #B3261E; font-size: .95rem; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/">Rivka’s Blessings</a>
+  <section id="ask">
+    <h1>Your letter in the Torah is waiting for you</h1>
+    <p>When you are ready, send us the Jewish name and birth date, and we will email you the certificate.</p>
+    <div class="choices">
+      <button type="button" class="main" id="here">The baby is here</button>
+      <button type="button" class="plain" id="later">Not yet, ask me again later</button>
+      <button type="button" class="quiet" id="stop">Please don’t write again</button>
+    </div>
+  </section>
+  <form id="details" novalidate hidden>
+    <h1 tabindex="-1">Mazal tov!</h1>
+    <fieldset><legend>Boy or girl</legend><div class="pick"><label><input type="radio" name="baby" value="girl">Girl</label><label><input type="radio" name="baby" value="boy">Boy</label></div></fieldset>
+    <label>Baby’s Jewish name<input id="hebBaby" dir="auto" autocomplete="off" autocapitalize="words"></label>
+    <label>Date of birth<input id="dob" type="date" autocomplete="off"></label>
+    <button type="submit" class="main">Send for the certificate</button>
+    <button type="button" class="quiet" id="back">Go back</button>
+  </form>
+  <section id="end" hidden><h1 tabindex="-1" id="endTitle"></h1><p id="endText"></p></section>
+  <p class="msg" id="msg" role="alert"></p>
+</main>
+<script>
+(function () {
+  var el = function (id) { return document.getElementById(id); };
+  var link = new URLSearchParams(location.hash.slice(1)), order = link.get('o'), token = link.get('t');
+  var ENDS = {
+    born: ['Thank you!', 'We have everything we need. We’ll email you the certificate as soon as it is ready.'],
+    later: ['Of course', 'We’ll write again in about three weeks. If you have news sooner, this page will still be here.'],
+    stop: ['Of course', 'We won’t write about this again. If you ever need anything, just reply to our email.']
+  };
+  if (!order || !token) { el('ask').hidden = true; el('msg').textContent = 'This link is not complete. Please open it again from our email, or just reply to that email.'; return; }
+  var d = new Date(); el('dob').max = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  function swap(from, to) { el(from).hidden = true; el(to).hidden = false; el('msg').textContent = ''; var h = el(to).querySelector('h1[tabindex]'); if (h) h.focus({ preventScroll: true }); }
+  function send(answer, extra) {
+    var buttons = document.querySelectorAll('button');
+    buttons.forEach(function (b) { b.disabled = true; }); el('msg').textContent = '';
+    fetch('/api/baby-details', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ order: order, token: token, answer: answer }, extra)) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); }); })
+      .then(function () { el('endTitle').textContent = ENDS[answer][0]; el('endText').textContent = ENDS[answer][1]; el('ask').hidden = true; swap('details', 'end'); })
+      .catch(function (e) { el('msg').textContent = (e instanceof TypeError || e instanceof SyntaxError || !e.message) ? 'That did not go through. Please try again.' : e.message; })
+      .then(function () { buttons.forEach(function (b) { b.disabled = false; }); });
+  }
+  el('here').addEventListener('click', function () { swap('ask', 'details'); });
+  el('back').addEventListener('click', function () { swap('details', 'ask'); });
+  el('later').addEventListener('click', function () { send('later'); });
+  el('stop').addEventListener('click', function () { send('stop'); });
+  el('details').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var baby = document.querySelector('[name=baby]:checked'), miss = [];
+    if (!baby) miss.push('boy or girl'); if (!el('hebBaby').value.trim()) miss.push('the Jewish name'); if (!el('dob').value) miss.push('the date of birth');
+    if (miss.length) { el('msg').textContent = 'Please add ' + miss.join(', ') + '.'; return; }
+    send('born', { baby: baby.value, hebBaby: el('hebBaby').value.trim(), dob: el('dob').value });
+  });
+})();
+</script>
+</body>
+</html>
