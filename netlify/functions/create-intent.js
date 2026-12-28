@@ -1,5 +1,6 @@
 // Creates the $1 PaymentIntent and stores every detail of the request on it, so each
 // order in the Stripe Dashboard carries the address, phone, Hebrew names and birth date.
+const { isDate, isoIn, firstFollowUp } = require('../lib/orders.js');
 const STATES = ['NY', 'NJ', 'CT'];
 const clean = (v, n = 120) => String(v == null ? '' : v).trim().slice(0, n);
 
@@ -24,6 +25,9 @@ exports.handler = async (event) => {
 
   const baby = d.baby === 'boy' ? 'boy' : 'girl';
   const hebMother = clean(d.hebMother, 80), hebBaby = clean(d.hebBaby, 80), dob = clean(d.dob, 10);
+  // Ordered before the birth: no name or birth date yet, and the order stays open for the certificate.
+  const expecting = d.expecting === true;
+  const due = expecting && isDate(clean(d.due, 10)) && clean(d.due, 10) <= isoIn(300) ? clean(d.due, 10) : '';
   const email = clean(d.email, 200), phone = clean(d.phone, 40);
   const s = d.shipping || {}, a = s.address || {};
   const ship = {
@@ -33,8 +37,9 @@ exports.handler = async (event) => {
 
   const missing = [];
   if (!hebMother) missing.push("your Jewish name");
-  if (!hebBaby) missing.push("baby's Jewish name");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(dob)) missing.push("baby's date of birth");
+  if (!expecting && !hebBaby) missing.push("baby's Jewish name");
+  if (!expecting && !/^\d{4}-\d{2}-\d{2}$/.test(dob)) missing.push("baby's date of birth");
+  if (expecting && !/^\S+@\S+\.\S+$/.test(email)) missing.push('email');
   if (!ship.name) missing.push('name');
   if (!phone) missing.push('phone');
   if (!ship.address.line1 || !ship.address.city || !ship.address.postal_code) missing.push('delivery address');
@@ -44,13 +49,16 @@ exports.handler = async (event) => {
   const body = form({
     amount: 100, currency: 'usd',
     'automatic_payment_methods': { enabled: 'true' },
-    description: `Rivka’s Blessings gift (${baby}) · letter in the Children's Sefer Torah`,
+    description: `Rivka’s Blessings gift (${expecting ? 'baby not born yet' : baby}) · letter in the Children's Sefer Torah`,
     receipt_email: email || undefined,
     // shipping is not set here: Stripe.js attaches it on confirm (from the wallet or the
     // address form), and a restricted key's shipping can't be changed by the page later.
     metadata: {
       ship_to: [ship.name, ship.address.line1, ship.address.line2, ship.address.city, ship.address.state + ' ' + ship.address.postal_code].filter(Boolean).join(', ').slice(0, 480),
-      baby, baby_hebrew_name: hebBaby, mother_hebrew_name: hebMother, baby_dob: dob,
+      ...(expecting
+        ? { baby_status: 'expected', baby: 'not born yet', gift_color: baby === 'boy' ? 'blue' : 'pink', due_date: due, followup_on: firstFollowUp(due), followups_sent: '0' }
+        : { baby, baby_hebrew_name: hebBaby, baby_dob: dob }),
+      mother_hebrew_name: hebMother,
       name: ship.name, phone, email, state: ship.address.state, source: 'little-blessing-site',
     },
   });
