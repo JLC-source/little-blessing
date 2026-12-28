@@ -1,0 +1,11 @@
+# A separate small Netlify project named "little-blessing", with this folder as its base directory.
+# It only sends links to the old address on to the new one.
+[build]
+  publish = "public"
+  command = ""
+
+[[redirects]]
+  from = "/*"
+  to = "https://rivkasblessings.netlify.app/:splat"
+  status = 301
+  force = true
