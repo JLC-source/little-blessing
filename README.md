@@ -26,6 +26,6 @@ Redeploy after changing any of these.
 
 Settings > Payment methods > Payment method domains: add the Netlify domain (for example little-blessing.netlify.app). That turns on Apple Pay and Google Pay there. The Apple Pay check file is already served by netlify.toml.
 
-Webhook for the order emails: endpoint `https://little-blessing.netlify.app/api/order-email`, events `payment_intent.succeeded` and `checkout.session.completed`.
+Webhook for the order emails: endpoint `https://rivkasblessings.netlify.app/api/order-email`, events `payment_intent.succeeded` and `checkout.session.completed`. It must be the address the site is on now: Stripe does not follow redirects, so change it if the site moves.
 
 If the functions are not set up, the page falls back to the Stripe payment link.
