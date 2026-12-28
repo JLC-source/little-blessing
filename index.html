@@ -13,17 +13,18 @@
 <meta property="og:title" content="Rivka’s Blessings: a gift for your new baby">
 <meta property="og:description" content="Mazal tov! A Shir Lamaalot, a soft Alef-Beis toy and your baby’s own letter in the Torah, delivered to new mothers in NY, NJ and CT.">
 <meta property="og:url" content="https://little-blessing.netlify.app/">
-<meta property="og:image" content="https://little-blessing.netlify.app/share.jpg">
+<meta property="og:image" content="https://little-blessing.netlify.app/share.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A gift box with a pink ribbon, holding the Shir Lamaalot, a certificate and an Alef-Beis ball">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap">
 <style>
 /* Layout: one product. The acrylic clip-on Shir Lamaalot sits in a sticky stage on the left and travels with the reader while short chapters scroll past on the right. A large boy/girl switch re-tints everything, the product included. */
 @property --accent { syntax: "<color>"; inherits: true; initial-value: #C2577E; }
@@ -72,8 +73,12 @@ a { color: inherit; }
 .nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 14px); z-index: 30; padding-top: 14px; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: color-mix(in srgb, var(--card) 86%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 52px; box-shadow: 0 8px 30px var(--shadow); padding: 8px 8px 8px 26px; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); white-space: nowrap; }
-.brand b { font: 600 1.5rem/1 var(--wordmark); letter-spacing: -.01em; }
-.pram { width: 32px; height: 30px; flex: none; margin-right: 10px; stroke: #B8975A; }
+.brand b { font: 500 1.6rem/1 var(--wordmark); letter-spacing: 0; }
+.pram { width: 46px; height: 42px; flex: none; margin: -5px 11px -5px 0; stroke: #B08D4F; }
+.pram .al { fill: #7A2E4B; stroke: none; }
+:root[data-theme="dark"] .pram { stroke: #D9B877; }
+:root[data-theme="dark"] .pram .al { fill: #F6DCE5; }
+:root[data-theme="dark"] .pram .f { fill: color-mix(in srgb, var(--glass) 75%, transparent); }
 .pram .f { fill: var(--glass); }
 .brand span { font-family: var(--hebrew); color: var(--accent); margin-left: 8px; }
 .switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--tint); border-radius: 44px; padding: 5px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 15%, transparent); }
@@ -357,8 +362,8 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
 }
 @media (max-width: 600px) {
   .brand span, .bar .pill { display: none; }
-  .brand b { width: min-content; white-space: normal; font-size: 1.2rem; line-height: .92; }
-  .pram { margin-right: 8px; }
+  .brand b { width: min-content; white-space: normal; font-size: 1.22rem; font-weight: 600; line-height: .92; }
+  .pram { width: 40px; height: 36px; margin-right: 6px; }
   .bar { padding-left: 18px; }
   .switch button { padding: 11px 20px; font-size: 1rem; }
   .fields { grid-template-columns: 1fr; }
@@ -371,7 +376,7 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
 }
 @media (max-width: 385px) {
   .bar { padding-left: 12px; gap: 6px; }
-  .pram { width: 26px; height: 24px; margin-right: 6px; }
+  .pram { width: 32px; height: 29px; margin-right: 5px; }
   .brand b { font-size: 1.08rem; }
   .switch button { padding: 11px 13px; gap: 7px; }
 }
@@ -411,7 +416,7 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
 <div class="nav">
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="#"><svg class="pram" viewBox="0 0 26 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M3 11.5A8.5 8.5 0 0 1 11.5 3v8.5z"/><path class="f" d="M3 11.5h17.5c0 3.6-3.4 6.3-8.75 6.3S3 15.1 3 11.5z"/><path d="M20.5 11.5l1.6-5.2h2M8 17.6l-1 1.4M16 17.6l1 1.4"/><circle cx="6.5" cy="21" r="1.9"/><circle cx="17.5" cy="21" r="1.9"/></svg><b>Rivka’s Blessings</b><span>שיר למעלות</span></a>
+      <a class="brand" href="#"><svg class="pram" viewBox="30 33 164 149" aria-hidden="true"><g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M98 98L38.00 98.00A11.50 11.50 0 0 1 40.94 79.46A11.50 11.50 0 0 1 49.46 62.73A11.50 11.50 0 0 1 62.73 49.46A11.50 11.50 0 0 1 79.46 40.94A11.50 11.50 0 0 1 98.00 38.00Z" class="f"/><path stroke-width="2.3" d="M98 98L40.94 79.46"/><path stroke-width="2.3" d="M98 98L49.46 62.73"/><path stroke-width="2.3" d="M98 98L62.73 49.46"/><path stroke-width="2.3" d="M98 98L79.46 40.94"/><path d="M36 98H158C157 128 134 146 97 146C60 146 37 128 36 98Z" fill="none"/><path stroke-width="2.3" d="M40.5 102.8H153.6"/><path d="M158 98C163 84 166 72 176 66C184 61.5 191 67 188 73C186 77 180.5 76 181 71.5"/><circle cx="64" cy="162" r="15.5" stroke-width="4.2"/><circle cx="130" cy="162" r="15.5" stroke-width="4.2"/></g><path class="al" d="M111.77 141.00Q111.55 141.00 111.30 140.75Q109.44 138.36 107.37 135.98Q105.31 133.61 104.13 132.40Q103.13 131.34 101.61 129.70Q100.09 128.05 98.35 126.40Q96.46 124.57 94.41 122.80Q92.36 121.03 90.43 119.23Q90.28 119.07 90.06 119.04Q89.84 119.01 89.84 119.01Q89.47 119.01 89.25 119.45Q87.61 122.83 86.94 125.32Q86.27 127.80 86.27 130.07Q86.27 131.09 86.46 131.99Q86.64 132.89 87.26 133.61Q87.61 134.07 88.04 134.17Q88.48 134.26 89.10 134.26H90.37Q91.11 134.26 91.11 134.66Q91.11 135.01 90.63 135.97Q90.15 136.93 89.61 137.85Q89.07 138.76 88.88 139.01Q88.41 139.57 87.82 139.57H81.43Q81.02 139.57 81.02 139.23Q81.02 139.01 81.08 138.95Q81.52 138.24 81.91 137.29Q82.30 136.34 82.30 135.69Q82.26 134.45 82.20 133.39Q82.14 132.34 82.14 131.28Q82.14 130.19 82.30 128.83Q82.45 127.46 82.95 126.09Q83.35 124.76 84.30 122.66Q85.25 120.57 87.14 117.93Q87.51 117.49 87.51 117.21Q87.51 116.99 87.20 116.68Q85.71 115.35 83.68 113.83Q81.64 112.30 80.12 111.06Q79.90 110.91 79.90 110.63Q79.90 110.57 79.98 110.41Q80.06 110.25 80.09 110.13Q80.25 109.66 80.82 108.53Q81.39 107.40 82.14 106.34Q82.42 106.00 82.64 106.00Q82.82 106.00 82.95 106.12Q86.46 108.67 89.73 111.42Q93.01 114.17 96.21 117.15Q100.00 120.66 101.53 122.21Q103.07 123.76 103.07 123.76Q103.13 123.80 103.23 123.87Q103.32 123.95 103.44 123.95Q103.63 123.95 103.82 123.70Q104.78 122.37 105.20 120.21Q105.62 118.05 105.62 116.47Q105.62 115.44 105.37 114.15Q105.12 112.86 104.41 111.53Q104.19 111.16 104.19 110.91Q104.19 110.66 104.34 110.35Q104.69 109.85 105.37 109.04Q106.05 108.24 106.78 107.46Q107.51 106.68 107.92 106.28Q108.04 106.16 108.12 106.08Q108.20 106.00 108.41 106.00Q108.51 106.00 108.69 106.19Q109.44 107.15 110.15 108.78Q110.87 110.41 110.87 112.65Q110.87 114.48 110.43 115.94Q110.00 117.40 109.59 118.48Q109.03 119.91 107.96 121.85Q106.89 123.80 105.93 125.22Q105.71 125.53 105.63 125.75Q105.56 125.97 105.56 125.97Q105.56 126.28 105.77 126.50Q106.36 127.12 107.62 128.47Q108.88 129.82 110.28 131.34Q111.67 132.86 112.71 134.03Q113.75 135.19 113.91 135.44Q114.10 135.72 114.10 135.97Q114.10 136.22 114.03 136.40Q113.88 136.90 113.51 137.75Q113.13 138.61 112.76 139.42Q112.39 140.22 112.20 140.63Q111.98 141.00 111.77 141.00Z"/></svg><b>Rivka’s Blessings</b><span>שיר למעלות</span></a>
       <div class="switch" role="group" aria-label="Our new baby is a">
         <span class="thumb" aria-hidden="true"></span>
         <button type="button" id="sw-girl" data-baby="girl" aria-pressed="true"><i></i>Girl</button>
