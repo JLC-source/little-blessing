@@ -1,0 +1,5 @@
+{
+  "name": "rivkas-blessings-site",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}

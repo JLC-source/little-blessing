@@ -2,6 +2,10 @@
   publish = "."
   functions = "netlify/functions"
 
+# Daily check for families who ordered before the birth (15:00 UTC, late morning in New York)
+[functions."baby-followup"]
+  schedule = "0 15 * * *"
+
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
