@@ -35,6 +35,7 @@ function orderFrom(evt) {
     return {
       id: o.id, payment: o.id, amount: o.amount_received, live: evt.livemode,
       baby: m.baby, babyName: m.baby_hebrew_name, motherName: m.mother_hebrew_name, dob: m.baby_dob,
+      expected: m.baby_status === 'expected', color: m.gift_color, due: m.due_date,
       name: m.name, phone: m.phone, email: m.email || o.receipt_email, shipTo: address(o.shipping) || m.ship_to,
     };
   }
@@ -57,15 +58,23 @@ function orderFrom(evt) {
 
 const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+const longDate = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || '')
+  ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })
+  : d);
+
 function message(order, from, to) {
-  const dob = /^\d{4}-\d{2}-\d{2}$/.test(order.dob || '')
-    ? new Date(order.dob + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })
-    : order.dob;
   const link = `https://dashboard.stripe.com/${order.live ? '' : 'test/'}payments/${order.payment}`;
-  const rows = [
+  const babyRows = order.expected ? [
+    ['Please note', 'Baby not born yet: ship the gift without the certificate'],
+    ['Gift color', order.color],
+    ['Due date', longDate(order.due)],
+  ] : [
     ["Baby's Jewish name", order.babyName],
     ['Boy or girl', order.baby],
-    ["Baby's date of birth", dob],
+    ["Baby's date of birth", longDate(order.dob)],
+  ];
+  const rows = [
+    ...babyRows,
     ["Mother's or parent's Jewish name", order.motherName],
     ['Deliver to', order.shipTo],
     ['Ordered by', order.name],
@@ -79,7 +88,7 @@ function message(order, from, to) {
     replyTo: order.email || undefined, // Reply goes to the family
     // Same id on a repeat delivery of the same order, so mail apps can recognise the duplicate.
     messageId: `<${order.id}@rivkas-blessings>`,
-    subject: `${order.live ? '' : '[Test] '}New gift order: ${order.babyName || order.name || 'new baby'}`,
+    subject: `${order.live ? '' : '[Test] '}${order.expected ? `New gift order, baby not born yet: ${order.name || 'no name given'}` : `New gift order: ${order.babyName || order.name || 'new baby'}`}`,
     text: rows.map(([k, v]) => `${k}: ${v.includes('\n') ? '\n' : ''}${v}`).join('\n\n') + `\n\nOpen the payment in Stripe: ${link}\n`,
     html: `<h2 style="font-family:Georgia,serif;font-weight:normal">New gift order</h2><table style="font-family:Arial,sans-serif;font-size:15px;border-collapse:collapse">${
       rows.map(([k, v]) => `<tr><td style="padding:8px 18px 8px 0;color:#666;vertical-align:top">${esc(k)}</td><td dir="auto" style="padding:8px 0">${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('')

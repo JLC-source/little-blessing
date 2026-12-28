@@ -28,6 +28,13 @@ test('a gift order is emailed to both addresses with its details', async () => {
   for (const s of ['רבקה', 'שרה', 'December 1, 2026', '1 Main St\nBrooklyn, NY 11213', '555-0100', '$1.00']) assert.ok(sent[0].text.includes(s), s);
   assert.ok(sent[0].html.includes('&lt;b&gt;'));
 });
+test('an order before the birth says so and leaves out the baby name and birth date', async () => {
+  const m = { source: 'little-blessing-site', baby_status: 'expected', baby: 'not born yet', gift_color: 'pink', due_date: '2027-02-03', mother_hebrew_name: 'שרה', name: 'Sample Parent' };
+  await call(gift({ metadata: m }));
+  assert.equal(sent[0].subject, 'New gift order, baby not born yet: Sample Parent');
+  for (const s of ['ship the gift without the certificate', 'Gift color: pink', 'Due date: February 3, 2027']) assert.ok(sent[0].text.includes(s), s);
+  assert.ok(!/Baby's Jewish name|date of birth/.test(sent[0].text));
+});
 test('other payments in the Stripe account are ignored', async () => {
   assert.equal((await call(gift({ metadata: {} }))).statusCode, 200);
   assert.equal(sent.length, 0);
