@@ -2,7 +2,7 @@
 // site, it emails the order to the addresses in ORDER_EMAIL_TO. Other payments in the same
 // Stripe account are ignored.
 const crypto = require('crypto');
-const nodemailer = require('nodemailer');
+const { send, mailReady } = require('../lib/mail.js');
 
 const PAYMENT_LINK = 'plink_1UfWFjIUgwpOYcKFqxm9lRmF'; // the backup $1 payment link the page falls back to
 const TOLERANCE = 300; // seconds a signed event stays valid
@@ -62,7 +62,7 @@ const longDate = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || '')
   ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })
   : d);
 
-function message(order, from, to) {
+function message(order, to) {
   const link = `https://dashboard.stripe.com/${order.live ? '' : 'test/'}payments/${order.payment}`;
   const babyRows = order.expected ? [
     ['Please note', 'Baby not born yet: ship the gift without the certificate'],
@@ -83,11 +83,9 @@ function message(order, from, to) {
     ['Paid', '$' + ((order.amount || 0) / 100).toFixed(2)],
   ].map(([k, v]) => [k, v || 'Not given']);
   return {
-    from: { name: "Rivka's Blessings", address: from },
     to,
     replyTo: order.email || undefined, // Reply goes to the family
-    // Same id on a repeat delivery of the same order, so mail apps can recognise the duplicate.
-    messageId: `<${order.id}@rivkas-blessings>`,
+    id: 'order-' + order.id, // Stripe can report the same payment twice
     subject: `${order.live ? '' : '[Test] '}${order.expected ? `New gift order, baby not born yet: ${order.name || 'no name given'}` : `New gift order: ${order.babyName || order.name || 'new baby'}`}`,
     text: rows.map(([k, v]) => `${k}: ${v.includes('\n') ? '\n' : ''}${v}`).join('\n\n') + `\n\nOpen the payment in Stripe: ${link}\n`,
     html: `<h2 style="font-family:Georgia,serif;font-weight:normal">New gift order</h2><table style="font-family:Arial,sans-serif;font-size:15px;border-collapse:collapse">${
@@ -100,9 +98,9 @@ const reply = (statusCode, body) => ({ statusCode, body });
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return reply(405, 'POST only');
-  const { STRIPE_WEBHOOK_SECRET, GMAIL_USER, GMAIL_APP_PASSWORD, ORDER_EMAIL_TO } = process.env;
+  const { STRIPE_WEBHOOK_SECRET, ORDER_EMAIL_TO } = process.env;
   // Any 5xx makes Stripe try again later, so an order isn't lost while something is broken.
-  if (!STRIPE_WEBHOOK_SECRET || !GMAIL_USER || !GMAIL_APP_PASSWORD || !ORDER_EMAIL_TO) return reply(503, 'Order emails are not set up yet.');
+  if (!STRIPE_WEBHOOK_SECRET || !ORDER_EMAIL_TO || !mailReady()) return reply(503, 'Order emails are not set up yet.');
 
   const raw = Buffer.from(event.body || '', event.isBase64Encoded ? 'base64' : 'utf8');
   if (!verified(raw, event.headers['stripe-signature'], STRIPE_WEBHOOK_SECRET.trim())) return reply(400, 'Bad signature');
@@ -110,15 +108,10 @@ exports.handler = async (event) => {
   const order = orderFrom(JSON.parse(raw.toString('utf8')));
   if (!order) return reply(200, 'Not a gift order');
 
-  const mail = nodemailer.createTransport({
-    host: 'smtp.gmail.com', port: 465, secure: true,
-    auth: { user: GMAIL_USER.trim(), pass: GMAIL_APP_PASSWORD.replace(/\s/g, '') },
-    connectionTimeout: 5000, greetingTimeout: 5000, socketTimeout: 8000,
-  });
   try {
-    await mail.sendMail(message(order, GMAIL_USER.trim(), ORDER_EMAIL_TO.split(',').map((x) => x.trim()).filter(Boolean)));
+    await send(message(order, ORDER_EMAIL_TO.split(',').map((x) => x.trim()).filter(Boolean)));
   } catch (e) {
-    console.error('Order email failed for', order.id, e.code || e.name); // no family details in logs
+    console.error('Order email failed for', order.id, e.message); // no family details in logs
     return reply(500, 'Email failed');
   }
   return reply(200, 'Sent');

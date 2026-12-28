@@ -15,8 +15,7 @@ Checkout runs on the page: Apple Pay, Google Pay and Link through Stripe's Expre
 
 For the order emails:
 
-- `GMAIL_USER` = the Gmail address that sends them
-- `GMAIL_APP_PASSWORD` = an app password for that Gmail account (secret; needs 2-Step Verification)
+- `MAIL_URL` = https://script.google.com/macros/s/.../exec, the web app address of `google/send-mail.gs` (secret: whoever has it can send email from that Gmail account). Paste that file into a new project on script.google.com, signed in to the Gmail account that should send, then Deploy > New deployment > Web app, "Execute as" Me, "Who has access" Anyone. Gmail allows 100 recipients a day.
 - `ORDER_EMAIL_TO` = who gets them, separated by commas
 - `STRIPE_WEBHOOK_SECRET` = whsec_... from the webhook below (secret)
 
