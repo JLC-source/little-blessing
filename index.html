@@ -24,7 +24,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Frank+Ruhl+Libre:wght@400;500;700&family=WindSong:wght@500&display=swap">
 <style>
 /* Layout: one product. The acrylic clip-on Shir Lamaalot sits in a sticky stage on the left and travels with the reader while short chapters scroll past on the right. A large boy/girl switch re-tints everything, the product included. */
 @property --accent { syntax: "<color>"; inherits: true; initial-value: #C2577E; }
@@ -50,6 +50,7 @@
 :root[data-theme="dark"] { --canvas: #211C26; --ink: #F8F3F5; --ink-2: #E2D9DE; --stone: #B3A8B0; --hair: #40384A; --card: #2C2632; --shadow: rgba(0,0,0,.35); --soft: color-mix(in srgb, var(--accent) 48%, #fff); color-scheme: dark; }
 :root[data-theme="dark"] body { --tint: color-mix(in srgb, var(--accent) 16%, #211C26); --glow: color-mix(in srgb, var(--accent) 42%, #211C26); }
 /* night mode: brighter lettering, and a light behind the products so they stay easy to see */
+:root[data-theme="dark"] .sig { color: var(--soft) !important; }
 :root[data-theme="dark"] :is(h1, h2, .kick, .sig, .brand span, .forty .n, .letter-end .mazel, .chosen button, .certcopy h2, .explain h2) { color: var(--soft); }
 :root[data-theme="dark"] .forty h2 { color: var(--ink); }
 :root[data-theme="dark"] :is(.pill.tinted, .fab.story-fab) { color: var(--soft); }
@@ -320,26 +321,18 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
 .story .intro { color: var(--ink-2); font-size: 1.2rem; line-height: 1.6; max-width: 34em; }
 .tl { list-style: none; margin: 26px 0 6px; padding: 0; position: relative; display: grid; gap: 26px; }
 .tl::before { content: ""; position: absolute; left: 15px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: linear-gradient(var(--pink-i), var(--blue-i), var(--lilac-i), var(--peach-i), var(--mint-i)); opacity: .35; }
-.tl li { position: relative; padding-left: 52px; }
+.tl > li { position: relative; padding-left: 52px; }
 .tl .dot { position: absolute; left: 6px; top: 26px; width: 20px; height: 20px; border-radius: 50%; background: var(--c-i); box-shadow: 0 0 0 6px var(--canvas), 0 0 0 7px color-mix(in srgb, var(--c-i) 30%, transparent); }
 .tl .bub { background: var(--c); border-radius: 26px; padding: 24px 28px 26px; display: grid; gap: 10px; position: relative; }
 .tl .bub::before { content: ""; position: absolute; left: -9px; top: 28px; width: 18px; height: 18px; background: var(--c); transform: rotate(45deg); border-radius: 3px; }
-.tl .when { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--c-i); font-weight: 500; }
-.tl .when span { display: inline-block; white-space: nowrap; direction: rtl; unicode-bidi: isolate; font-family: var(--hebrew); letter-spacing: 0; text-transform: none; font-size: 1rem; margin-left: 6px; }
-.tl h3 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 500; color: var(--ink); }
+.tl .when { font-size: clamp(1.75rem, 4.6vw, 2.5rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; color: var(--c-i) !important; }
+.tl p.subt { margin-top: -4px; font-size: 1.02rem; line-height: 1.35; font-weight: 500; color: var(--ink); }
 .tl p { color: var(--ink-2); font-size: 1.07rem; line-height: 1.6; }
 .tl .pink { --c: var(--pink); --c-i: var(--pink-i); } .tl .blue { --c: var(--blue); --c-i: var(--blue-i); } .tl .lilac { --c: var(--lilac); --c-i: var(--lilac-i); } .tl .peach { --c: var(--peach); --c-i: var(--peach-i); } .tl .mint { --c: var(--mint); --c-i: var(--mint-i); }
-.tl .big h3 { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--c-i); }
 .tl blockquote { margin: 4px 0 0; padding-left: 16px; border-left: 3px solid var(--c-i); font-size: 1.12rem; line-height: 1.5; color: var(--ink); }
 .tl cite { display: block; font-size: .85rem; color: var(--stone); font-style: normal; margin-top: 6px; }
-.gifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 6px; }
-.gifts div { background: var(--canvas); border-radius: 18px; padding: 16px 16px 18px; display: grid; gap: 6px; align-content: start; }
-.gifts b { font-weight: 500; color: var(--c-i); font-size: 1.02rem; }
-.gifts small { color: var(--ink-2); font-size: .93rem; line-height: 1.45; }
-.gifts i { font-style: normal; font-family: var(--hebrew); font-weight: 700; font-size: 1.35rem; line-height: 1; color: var(--c-i); direction: rtl; justify-self: start; }
-.dollar { display: flex; gap: 14px; align-items: center; background: var(--canvas); border-radius: 18px; padding: 14px 16px; }
-.dollar strong { font-size: 2.2rem; font-weight: 500; letter-spacing: -.04em; color: var(--c-i); line-height: 1; }
-.dollar span { color: var(--ink-2); font-size: .98rem; line-height: 1.45; }
+.gifts { list-style: none; margin: 2px 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.tl .gifts li { background: var(--canvas); border-radius: 18px; padding: 16px 16px 18px; color: var(--ink-2); font-size: .98rem; line-height: 1.5; }
 .letter-end { margin-top: 18px; padding: 26px; border-radius: 28px; background: var(--tint); }
 .letter-end p { color: var(--ink-2); font-size: 1.1rem; }
 .letter-end .mazel { font-size: 1.5rem; color: var(--accent); font-weight: 500; letter-spacing: -.02em; margin-bottom: 4px; }
@@ -355,13 +348,13 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
 .rivka h2 { margin-bottom: 14px; }
 .rivka .bio + .bio { margin-top: 12px; }
 .rivka .bio { color: var(--ink-2); font-size: 1.07rem; line-height: 1.6; }
-.sig { font-family: "Mrs Saint Delafield", cursive; font-size: 3.4rem; line-height: 1.1; color: var(--deep); margin: 14px 0 0; transform: rotate(-4deg); transform-origin: left center; display: inline-block; }
-.letter-end small { display: block; color: var(--stone); font-size: .9rem; }
+.letter-end p.sig, .rivka p.sig { font-family: "WindSong", cursive; font-weight: 500; font-size: min(2.9rem, 9.4vw); line-height: 1.5; letter-spacing: 0; color: var(--deep) !important; margin: 10px 0 0; padding: 0 6px; white-space: nowrap; }
+
 .story .ctaRow { display: flex; justify-content: center; margin-top: 18px; }
 .story .fab { opacity: 1; transform: none; pointer-events: auto; }
 @media (max-width: 699px) {
   .story { padding-block: 40px 120px; }
-  .tl li { padding-left: 38px; }
+  .tl > li { padding-left: 38px; }
   .tl::before { left: 9px; } .tl .dot { left: 0; width: 18px; height: 18px; }
   .tl .bub { padding: 20px 20px 22px; border-radius: 22px; }
   .gifts { grid-template-columns: 1fr; }
@@ -369,7 +362,6 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
   .rivka { text-align: center; }
   .rivka figure { float: none; width: auto; margin: 0 0 18px; }
   .rivka img { width: 220px; margin-inline: auto; }
-  .sig { transform-origin: center; }
 }
 @media (max-width: 1000px) { .brand span { display: none; } }
 @media (max-width: 860px) { .navstory { display: none; } }
@@ -679,55 +671,57 @@ footer { padding-block: 60px 48px; text-align: center; display: grid; gap: 10px;
 
     <ol class="tl">
       <li class="pink"><span class="dot"></span><div class="bub">
-        <p class="when">Sunday, December 1986<span>י״ב כסלו תשמ״ז</span></p>
-        <h3>A long night in the hospital</h3>
-        <p>I was in the hospital after a long and difficult labor. In those years the Rebbe stood every Sunday and handed out dollars to be given to tzedakah, and that morning a member of my family went to see him.</p>
+        <h2 class="when">Sunday, December 1986</h2>
+        <p class="subt">A long night in the hospital</p>
+        <p>I was in the hospital, in the midst of a long and difficult labor. That Sunday, a relative of mine went to receive a dollar from the Rebbe, who was distributing dollars to be given to tzedakah.</p>
       </div></li>
       <li class="blue"><span class="dot"></span><div class="bub">
-        <p class="when">That same morning</p>
-        <h3>One more dollar</h3>
-        <p>The Rebbe knew I was in the hospital. He asked whether I had given birth yet, and then he gave an additional dollar, for me to give to tzedakah.</p>
+        <h2 class="when">That same morning</h2>
+        <p class="subt">One more dollar</p>
+        <p>My relative was surprised when the Rebbe asked whether I had given birth yet. Upon hearing that I hadn’t, the Rebbe gave him a dollar for the baby and an additional dollar for me to give to tzedakah.</p>
       </div></li>
-      <li class="lilac big"><span class="dot"></span><div class="bub">
-        <p class="when">Five minutes later</p>
-        <h3>My son was born.</h3>
-        <p>At a time when we are particularly in need of Hashem’s blessings, doing an additional mitzvah creates a vessel for those blessings. I have carried that lesson with me ever since.</p>
+      <li class="lilac"><span class="dot"></span><div class="bub">
+        <h2 class="when">Five minutes later</h2>
+        <p class="subt">Finally, my son was born, thank G-d</p>
+        <p>At a time when we are particularly seeking G-d’s blessings, doing an additional good deed (mitzvah) creates a vessel for those blessings. I have carried that lesson with me ever since.</p>
       </div></li>
       <li class="peach"><span class="dot"></span><div class="bub">
-        <p class="when">One week later · Yud-Tes Kislev<span>י״ט כסלו</span></p>
-        <h3>The Rebbe revives an age-old custom</h3>
-        <p>At the Yud-Tes Kislev farbrengen, the Rebbe encouraged the revival of the custom of placing the Shir Hamaalos, Psalm 121, in the delivery room and near the newborn. It is a spiritual safeguard for mother and child, and it surrounds the baby with holiness from the very first moments of life.</p>
+        <h2 class="when">One week later</h2>
+        <p class="subt">The Rebbe revives an age-old custom</p>
+        <p>At a Hasidic gathering (farbrengen), the Rebbe encouraged the revival of the custom of placing the Shir Hamaalos (Psalm 121) in the delivery room and near the newborn.</p>
+        <p>It is a spiritual safeguard for mother and child and surrounds the baby with holiness from the very first moments of life.</p>
         <blockquote>“Do not wait for the mother and child to come home; start at the hospital!”<cite>The Lubavitcher Rebbe, Yud-Tes Kislev 5747</cite></blockquote>
       </div></li>
       <li class="mint"><span class="dot"></span><div class="bub">
-        <p class="when">Today · forty years later</p>
-        <h3>A gift for every new mother</h3>
-        <p>Inspired by that morning and by the Rebbe’s teachings, I am launching Rivka’s Blessings. Every new mother receives three gifts:</p>
-        <div class="gifts">
-          <div><i aria-hidden="true">שיר</i><b>Shir Hamaalos</b><small>A prayer for the protection of mother and child, for the crib and for on the go.</small></div>
-          <div><i aria-hidden="true">אב</i><b>An Alef-Beis toy</b><small>Surrounding your baby with the holy Hebrew letters from day one.</small></div>
-          <div><i aria-hidden="true">תורה</i><b>A letter in a Sefer Torah</b><small>With a personal certificate bearing your child’s Jewish name.</small></div>
-        </div>
-        <div class="dollar"><strong>$1</strong><span>The whole package is sponsored. You give one dollar so that the letter in the Sefer Torah truly <em>belongs</em> to your child, a personal share in the Torah.</span></div>
+        <h2 class="when">Today, 40 years later</h2>
+        <p class="subt">A gift for every new mother</p>
+        <p>Inspired by that morning and by the Rebbe’s teachings the following week, I am launching Rivka’s Blessings.</p>
+        <p>Every new mother receives three gifts:</p>
+        <ul class="gifts">
+          <li>Shir Hamaalos (Psalm 121) – a prayer for the protection of mother and child, for the crib and on the go.</li>
+          <li>An Alef-Beis toy to surround your baby with the holy Hebrew letters.</li>
+          <li>A letter in a Sefer Torah that will belong to your child, along with a personalized certificate bearing your child’s Jewish name.</li>
+        </ul>
+        <p>The gift package is sponsored. Your only contribution is $1, so that your child will have their very own letter in the Torah.</p>
       </div></li>
     </ol>
 
     <div class="letter-end">
       <div>
-        <p class="mazel">Mazel tov!</p>
+        <p class="mazel">Mazel Tov!</p>
         <p>Wishing you and your growing family much health, joy and countless blessings.</p>
-        <span class="sig" aria-hidden="true">Rochi Shemtov</span>
-        <small>Rochi Shemtov · on behalf of Rivka’s Blessings</small>
+        <p class="sig">Rochi Shemtov</p>
       </div>
     </div>
 
     <section class="rivka" aria-labelledby="rivkaName">
-      <figure><img class="day" src="rivka-portrait.webp" width="720" height="913" loading="lazy" alt="Pencil portrait of Mrs. Rivka Chitrik"><img class="night" src="rivka-portrait-night.webp" width="720" height="913" loading="lazy" alt="Pencil portrait of Mrs. Rivka Chitrik"><figcaption>Mrs. Rivka Chitrik<small>of blessed memory · 1930–2026</small></figcaption></figure>
-      <h2 id="rivkaName">Rivka was my mother.</h2>
-      <p class="bio">As a young wife she went with my father to Brazil, far from home, because the Rebbe asked them to care for the Jewish families there. She gave herself to them with her whole heart, and she raised us with that same devotion.</p>
-      <p class="bio">She had a warm smile and a kind word for everyone she met. She made people feel cared for.</p>
-      <p class="bio">This gift carries her name with love. When it reaches you and your baby, I hope you feel a little of her warmth in it.</p>
-      <span class="sig" aria-hidden="true">Rochi</span>
+      <figure><img class="day" src="rivka-portrait.webp?v=2" width="720" height="913" loading="lazy" alt="Pencil portrait of Mrs. Rivka Chitrik, with blue eyes"><img class="night" src="rivka-portrait-night.webp?v=2" width="720" height="913" loading="lazy" alt="Pencil portrait of Mrs. Rivka Chitrik, with blue eyes"><figcaption>Mrs. Rivka Chitrik<small>of blessed memory · 1930–2026</small></figcaption></figure>
+      <h2 id="rivkaName">Rivka Chitrik is my mother.</h2>
+      <p class="bio">My mother was beautiful inside and out. She carried herself with the elegance and dignity of a queen, yet was exceptionally caring and approachable.</p>
+      <p class="bio">Everyone she met received her full attention. She would look them in the eye, ask how they were, remember their names and ask about specific details of their lives. She had a remarkable ability to make people feel special and good about themselves.</p>
+      <p class="bio">She also helped people in practical and financial ways. She was an inspiration behind what has since become a worldwide initiative to help brides have beautiful gowns for their weddings.</p>
+      <p class="bio">I hope to share with you and your baby some of the love and care she gave so generously to others.</p>
+      <p class="sig">Rochi</p>
     </section>
 
     <div class="ctaRow"><a class="pill solid" href="#order">Request your gift · $1</a></div>
